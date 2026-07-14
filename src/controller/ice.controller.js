@@ -34,6 +34,33 @@ const getAllIceCreams = async (req, res) => {
         });
     }
 };
+
+  const getIceCreamById= async (req,res) => {
+    try{
+        const iceCream= await IceCream.findById(req.params.id);
+
+    
+    if (!iceCream) {
+        return res.status(404).json({
+            success:false,
+            message:'ice cream not found',
+        })
+    }
+    res.status(200).json({
+        sucess:true,
+        message:'ice cream retrieved successfully',
+        data:iceCream,
+    });
+
+    
+  } catch (error) {
+    res.status(400).json({
+        success: false,
+        message: 'error retrieving ice cream',
+        data: error
+    })
+  };
+  }
 const updateIceCream = async (req, res) => {
     try {
         const iceCream = await IceCream.findByIdAndUpdate(req.params.id ,req.body, {new: true});
@@ -81,6 +108,7 @@ const deleteIceCream = async (req, res) => {
 module.exports = {
     createIceCream,
     getAllIceCreams,
+    getIceCreamById,
     updateIceCream,
-    deleteIceCream
+    deleteIceCream,
 };
